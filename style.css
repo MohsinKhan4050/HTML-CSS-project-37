@@ -1,0 +1,138 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+:root {
+    --body-background: pink;
+    --card-background: #fff;
+    --icon-color: rgb(244, 34, 233);
+    --text-color: #333;
+
+}
+
+body {
+    background: var(--body-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.product-card {
+    width: 100%;
+    max-width: 800px;
+    background: var(--card-background);
+    display: flex;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+    overflow: hidden;
+}
+
+
+.product-name,
+.product-details {
+    flex: 1;
+}
+
+/* =====product name styling===== */
+.product-name {
+    padding: 20px;
+    text-align: center;
+
+}
+
+.product-name .product-rating i {
+    color: var(--icon-color);
+    margin: 20px 0;
+}
+
+.product-name p {
+    color: var(--text-color);
+    line-height: 1.7;
+}
+
+.product-name .buy-btn {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 10px 20px;
+    border: none;
+    background: var(--icon-color);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.product-name .buy-btn:hover {
+    opacity: 0.8;
+
+}
+
+/* =========product details============ */
+
+.product-details {
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+}
+
+.product-specifications {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #000000d1;
+    color: #fff;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+}
+
+.product-specifications ul {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 20px 0;
+    padding: 20px 30px;
+}
+
+.product-specifications ul li {
+    font-size: 15px;
+}
+
+
+/* ====product-spacification visibility visible ====*/
+
+.product-details:hover .product-specifications {
+    transform: translateX(0);
+}
+
+@media (max-width:800px) {
+    .product-card {
+        flex-direction: column;
+        margin: 0 20px;
+    }
+
+    .product-name {
+        padding: 30px;
+    }
+
+}
